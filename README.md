@@ -7,6 +7,7 @@ G-Mate 앱이 읽는 규칙 파일과 센터 규칙 문서를 모아 두는 저�
 | `voice-commands.yaml` | 음성 안내·음성 명령 정의(화면별 읽어 줄 말, 안내, 알아들을 명령) |
 | `tag-rules.yaml` | 센터 시퀀스 태그 읽는 규칙과 장소·투어를 지역으로 구분하는 규칙 |
 | `app-defaults.yaml` | 설정 기본값·범위(이동 속도, 화면 테마, 음성, 대기 시간) |
+| `docs/voice-rules.md` | 음성 듣기·거르기 규칙 설명(언제 듣고, 어떻게 거르고, 못 알아들으면) |
 | `schema/*.schema.json` | 위 파일들의 JSON 형식 |
 
 ## voice-commands.yaml

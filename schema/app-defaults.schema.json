@@ -44,6 +44,21 @@
             },
             "commandWaitSeconds": {
               "$ref": "#/definitions/range"
+            },
+            "hintRepeats": {
+              "$ref": "#/definitions/range"
+            },
+            "commandDelayMs": {
+              "$ref": "#/definitions/range"
+            },
+            "speakTimeoutSeconds": {
+              "$ref": "#/definitions/range"
+            },
+            "minPhraseLength": {
+              "$ref": "#/definitions/range"
+            },
+            "acceptUnpromptedSpeech": {
+              "type": "boolean"
             }
           }
         },
