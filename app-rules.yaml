@@ -1,0 +1,90 @@
+# G-Mate 앱 규칙: 센터 시퀀스를 읽는 방법과 설정 기본값.
+# 형식 검사: schema/app-rules.schema.json (YAML을 JSON으로 바꿔 검사한다)
+# 이 파일에는 PIN 같은 비밀값을 넣지 않는다.
+
+version: 1
+
+# ───────────────────────── 센터 시퀀스 읽기 ─────────────────────────
+sequences:
+  tags:
+    place: 이동          # 이 태그가 있으면 "장소 이동" 시퀀스
+    tour: 투어           # 이 태그가 있으면 "투어" 시퀀스
+    tourPlacePrefix: "장소:"   # 투어가 방문할 장소. 예) 장소:도서관, 장소:2.급식실
+    tourPlaceNumberPattern: '^(\d+)\s*[.\-)]\s*(.+)$'
+    # 투어 장소 순서: 번호가 붙은 태그를 번호순으로 먼저,
+    # 번호 없는 태그는 그 뒤에 태그에 적힌 순서대로 놓는다.
+
+  # 이름은 센터의 시퀀스 이름에서 만든다.
+  #  - 장소: 이름에서 태그와 같은 단어(이동, 1층 등)를 뺀 것이 장소 이름.
+  #          다 빠지면 시퀀스 이름 그대로 쓴다.
+  #  - 투어: 시퀀스 이름 그대로 쓴다.
+  # 설명(description)은 방문객에게 그대로 보여 주는 글이라 앱이 읽거나 바꾸지 않는다.
+
+  # 층 태그. 왼쪽 패턴에 맞으면 오른쪽 이름의 층이 된다. {1}은 패턴의 첫 번째 괄호 값.
+  floor:
+    patterns:
+      - pattern: '^(\d+)\s*(층|f|floor)$'   # 1층, 2F, 1floor
+        label: "{1}층"
+        ignoreCase: true
+      - pattern: '^지하\s*(\d+)\s*층$'        # 지하1층
+        label: "지하{1}층"
+      - pattern: '^b\s*(\d+)\s*(f|floor)?$'  # B1, b1f
+        label: "지하{1}층"
+        ignoreCase: true
+
+  # 실내/실외. 한 줄이 "하나의 지역"을 뜻하고, 같은 지역을 찾는 세 가지 이름이 들어 있다.
+  #  tag          시퀀스에 붙이는 태그 이름
+  #  zoneName     센터 지도(zone)에 붙인 구역 이름
+  #  regionSuffix 앱 화면에 보이는 지역 이름 뒤에 붙는 말 (층 + 이 말, 예: 1층 내부)
+  # tag와 zoneName은 둘 다 맞아야 하는 조건이 아니라 같은 지역을 알아보는 두 방법(OR)이다.
+  # 어느 쪽을 먼저 볼지는 regions.priority가 정한다.
+  area:
+    indoor:
+      tag: 실내
+      zoneName: 내부
+      regionSuffix: 내부
+    outdoor:
+      tag: 실외
+      zoneName: 외부
+      regionSuffix: 외부
+
+# ───────────────────────── 지역 정하기 ─────────────────────────
+# 지역 이름 = 층 + 내부/외부 (예: 1층 내부). zone 이름에 층이 이미 있으면 그대로 쓴다.
+# 층은 불러온 지도 이름에서 먼저 찾고, 없으면 시퀀스의 층 태그를 쓴다.
+regions:
+  all: 전체
+
+  # 지역을 알아보는 순서. 앞에서 정해지면 뒤는 보지 않는다.
+  #  zone: 센터 지도 zone 안에 위치 좌표가 들어가는지
+  #  tags: 시퀀스의 층·실내/실외 태그
+  #  tour의 zone은 장소 태그의 위치가 모두 같은 zone일 때만 쓴다.
+  priority:
+    place: [zone, tags]
+    tour: [tags, zone]
+
+  # 보이는 범위
+  #  - 지역 태그가 하나도 없으면: 어느 지역에서나 보인다.
+  #  - 층 태그만 있고 실내/실외가 없으면: 그 층의 내부와 외부 양쪽에서 보인다.
+  # 목록 순서: 층 순서(지하, 1층, 2층…) 다음 이름 순. 층 표기가 아닌 지역은 뒤로.
+
+# ───────────────────────── 설정 기본값 ─────────────────────────
+defaults:
+  robot:
+    speed:
+      default: medium
+      options: [slow, medium, high]
+  screen:
+    theme:
+      default: dark
+      options: [dark, light]
+  voice:
+    gender:
+      default: female
+      options: [female, male]
+    speed:  { default: 1.0, min: 0.5, max: 2.0 }
+    pitch:  { default: 0, min: -10, max: 10 }
+    volume: { default: 6, min: 0, max: 10 }
+    commandWaitSeconds: { default: 3, min: 1, max: 10 }
+  timers:
+    idleHomeSeconds: 10    # 조작이 없으면 홈으로 돌아가는 시간
+    adminHoldSeconds: 3    # 관리 모드로 들어가려고 길게 누르는 시간
