@@ -2,33 +2,54 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "G-Mate 음성 명령 정의",
   "type": "object",
-  "required": ["version", "screens"],
+  "required": [
+    "version",
+    "screens"
+  ],
   "properties": {
-    "$schema": { "type": "string" },
-    "version": { "type": "integer", "minimum": 1 },
-    "description": { "type": "string" },
-    "matching": { "type": "object" },
-    "messages": {
-      "type": "object",
-      "properties": {
-        "placeList": { "type": "string" },
-        "tourList": { "type": "string" },
-        "tourCard": { "type": "string" }
-      },
-      "additionalProperties": false
+    "$schema": {
+      "type": "string"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "matching": {
+      "type": "object"
     },
     "screens": {
       "type": "object",
       "properties": {
-        "home": { "$ref": "#/definitions/screen" },
-        "placeSelect": { "$ref": "#/definitions/screen" },
-        "placeConfirm": { "$ref": "#/definitions/screen" },
-        "guiding": { "$ref": "#/definitions/screen" },
-        "arrival": { "$ref": "#/definitions/screen" },
-        "tourSelect": { "$ref": "#/definitions/screen" },
-        "tourConfirm": { "$ref": "#/definitions/screen" },
-        "tourMoving": { "$ref": "#/definitions/screen" },
-        "tourDone": { "$ref": "#/definitions/screen" }
+        "home": {
+          "$ref": "#/definitions/screen"
+        },
+        "placeSelect": {
+          "$ref": "#/definitions/screen"
+        },
+        "placeConfirm": {
+          "$ref": "#/definitions/screen"
+        },
+        "guiding": {
+          "$ref": "#/definitions/screen"
+        },
+        "arrival": {
+          "$ref": "#/definitions/screen"
+        },
+        "tourSelect": {
+          "$ref": "#/definitions/screen"
+        },
+        "tourConfirm": {
+          "$ref": "#/definitions/screen"
+        },
+        "tourMoving": {
+          "$ref": "#/definitions/screen"
+        },
+        "tourDone": {
+          "$ref": "#/definitions/screen"
+        }
       },
       "additionalProperties": false
     }
@@ -39,33 +60,73 @@
       "properties": {
         "intro": {
           "type": "array",
-          "description": "화면에 들어오면 차례로 읽는 말. text에는 {name}, {tourCard} 같은 자리 표시자를 쓴다.",
+          "description": "화면에 들어오면 차례로 읽는 말. text에는 {name}, {description} 같은 자리 표시자를 쓴다.",
           "items": {
             "type": "object",
-            "required": ["text"],
+            "required": [
+              "text"
+            ],
             "properties": {
-              "text": { "type": "string", "minLength": 1 },
-              "cue": { "type": "string", "description": "읽기 전에 화면에 알리는 신호(예: 카드 반짝임)" },
-              "when": { "type": "string", "enum": ["centerTour"], "description": "조건이 맞을 때만 읽는다" }
+              "text": {
+                "type": "string",
+                "minLength": 1
+              },
+              "cue": {
+                "type": "string",
+                "description": "읽기 전에 화면에 알리는 신호(예: 카드 반짝임)"
+              },
+              "when": {
+                "type": "string",
+                "enum": [
+                  "centerTour"
+                ],
+                "description": "조건이 맞을 때만 읽는다"
+              }
             },
             "additionalProperties": false
           }
         },
-        "hint": { "type": "string", "description": "기다린 뒤 읽고 듣는, 할 수 있는 말 안내" },
+        "hint": {
+          "type": "string",
+          "description": "기다린 뒤 읽고 듣는, 할 수 있는 말 안내"
+        },
         "waitBeforeHintMs": {
           "type": "integer",
           "minimum": 0,
           "description": "hint까지 기다리는 시간(ms). 없으면 관리 모드 음성 설정 값을 쓴다."
         },
-        "hintRepeats": { "type": "integer", "minimum": 0, "default": 2 },
+        "hintRepeats": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 2
+        },
         "commands": {
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["id", "phrases"],
+            "required": [
+              "id",
+              "phrases"
+            ],
             "properties": {
-              "id": { "type": "string", "minLength": 1, "description": "화면이 처리하는 명령 이름. 앱이 아는 id만 동작한다." },
-              "phrases": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } }
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "description": "화면이 처리하는 명령 이름. 앱이 아는 id만 동작한다."
+              },
+              "phrases": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "say": {
+                "type": "string",
+                "minLength": 1,
+                "description": "이 명령을 알아들으면 읽는 말. 없으면 화면이 정한 동작만 한다."
+              }
             },
             "additionalProperties": false
           }
@@ -75,11 +136,29 @@
           "description": "센터 시퀀스에서 만드는 명령. idPrefix + 시퀀스 key가 id, phrases의 {name}은 장소·코스 이름이다.",
           "items": {
             "type": "object",
-            "required": ["idPrefix", "source", "phrases"],
+            "required": [
+              "idPrefix",
+              "source",
+              "phrases"
+            ],
             "properties": {
-              "idPrefix": { "type": "string" },
-              "source": { "type": "string", "enum": ["places", "tours"] },
-              "phrases": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+              "idPrefix": {
+                "type": "string"
+              },
+              "source": {
+                "type": "string",
+                "enum": [
+                  "places",
+                  "tours"
+                ]
+              },
+              "phrases": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string"
+                }
+              }
             },
             "additionalProperties": false
           }
