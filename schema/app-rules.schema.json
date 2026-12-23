@@ -1,0 +1,50 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "G-Mate 앱 규칙",
+  "type": "object",
+  "required": ["version", "sequences", "regions", "defaults"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": { "type": "integer", "minimum": 1 },
+    "description": { "type": "string" },
+    "sequences": { "type": "object" },
+    "regions": { "type": "object" },
+    "defaults": {
+      "type": "object",
+      "required": ["robot", "screen", "voice", "timers"],
+      "properties": {
+        "robot": { "type": "object" },
+        "screen": { "type": "object" },
+        "voice": {
+          "type": "object",
+          "properties": {
+            "gender": { "$ref": "#/definitions/choice" },
+            "speed": { "$ref": "#/definitions/range" },
+            "pitch": { "$ref": "#/definitions/range" },
+            "volume": { "$ref": "#/definitions/range" },
+            "commandWaitSeconds": { "$ref": "#/definitions/range" }
+          }
+        },
+        "timers": {
+          "type": "object",
+          "properties": {
+            "idleHomeSeconds": { "type": "integer", "minimum": 1 },
+            "adminHoldSeconds": { "type": "integer", "minimum": 1 }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "choice": {
+      "type": "object",
+      "required": ["default", "options"],
+      "properties": { "default": { "type": "string" }, "options": { "type": "array", "items": { "type": "string" } } }
+    },
+    "range": {
+      "type": "object",
+      "required": ["default", "min", "max"],
+      "properties": { "default": { "type": "number" }, "min": { "type": "number" }, "max": { "type": "number" } }
+    }
+  }
+}
