@@ -16,7 +16,34 @@
       "type": "object"
     },
     "regions": {
-      "type": "object"
+      "type": "object",
+      "required": [
+        "areas"
+      ],
+      "properties": {
+        "all": {
+          "type": "string"
+        },
+        "areas": {
+          "type": "object",
+          "required": [
+            "indoor",
+            "outdoor"
+          ],
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "regionSuffix"
+            ],
+            "properties": {
+              "regionSuffix": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
     }
   }
 }
