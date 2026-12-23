@@ -1,6 +1,6 @@
-# G-Mate 앱 규칙: 센터 시퀀스를 읽는 방법과 설정 기본값.
-# 형식 검사: schema/app-rules.schema.json (YAML을 JSON으로 바꿔 검사한다)
-# 이 파일에는 PIN 같은 비밀값을 넣지 않는다.
+# G-Mate 태그 규칙: 센터 시퀀스의 태그를 읽고, 장소·투어를 지역으로 구분하는 방법.
+# 형식 검사: schema/tag-rules.schema.json (YAML을 JSON으로 바꿔 검사한다)
+# 설정 기본값(이동 속도, 음성 등)은 app-defaults.yaml에 있다.
 
 version: 1
 
@@ -73,25 +73,3 @@ regions:
   #  - 지역 태그가 하나도 없으면: 어느 지역에서나 보인다.
   #  - 층 태그만 있고 실내/실외가 없으면: 그 층의 내부와 외부 양쪽에서 보인다.
   # 목록 순서: 층 순서(지하, 1층, 2층…) 다음 이름 순. 층 표기가 아닌 지역은 뒤로.
-
-# ───────────────────────── 설정 기본값 ─────────────────────────
-defaults:
-  robot:
-    speed:
-      default: medium
-      options: [slow, medium, high]
-  screen:
-    theme:
-      default: dark
-      options: [dark, light]
-  voice:
-    gender:
-      default: female
-      options: [female, male]
-    speed:  { default: 1.0, min: 0.5, max: 2.0 }
-    pitch:  { default: 0, min: -10, max: 10 }
-    volume: { default: 6, min: 0, max: 10 }
-    commandWaitSeconds: { default: 3, min: 1, max: 10 }
-  timers:
-    idleHomeSeconds: 10    # 조작이 없으면 홈으로 돌아가는 시간
-    adminHoldSeconds: 3    # 관리 모드로 들어가려고 길게 누르는 시간
