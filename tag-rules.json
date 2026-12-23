@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "sequenceTags": {
+    "place": "이동",
+    "tour": "투어"
+  },
+  "tourStopPrefix": "장소:",
+  "tourStopNumbering": "tourStopPrefix 뒤에 `1.이름`처럼 번호가 있으면 번호 순서가 먼저, 번호가 없으면 태그 순서",
+  "area": {
+    "indoor": { "tag": "실내", "zoneName": "내부", "regionSuffix": "내부" },
+    "outdoor": { "tag": "실외", "zoneName": "외부", "regionSuffix": "외부" }
+  },
+  "floor": {
+    "examples": ["1층", "2층", "지하1층", "B1", "1floor"],
+    "note": "층 태그만 있으면 그 층의 내부와 외부에서 모두 보인다"
+  },
+  "regionOrder": {
+    "place": ["zone", "tags"],
+    "tour": ["regionTags", "stopZones"],
+    "noRegion": "모든 지역에서 보임"
+  },
+  "descriptionIsFreeText": true
+}
