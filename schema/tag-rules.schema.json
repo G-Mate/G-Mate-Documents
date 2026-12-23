@@ -1,0 +1,22 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "G-Mate 태그 규칙",
+  "type": "object",
+  "required": [
+    "version",
+    "sequences",
+    "regions"
+  ],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "sequences": {
+      "type": "object"
+    },
+    "regions": {
+      "type": "object"
+    }
+  }
+}
