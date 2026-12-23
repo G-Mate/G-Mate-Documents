@@ -1,0 +1,61 @@
+{
+  "$schema": "./schema/app-rules.schema.json",
+  "version": 1,
+  "description": "G-Mate 앱이 센터 시퀀스를 읽는 규칙(태그, 이름, 지역)과 설정 기본값·범위.",
+  "sequences": {
+    "tags": {
+      "place": "이동",
+      "tour": "투어",
+      "tourPlacePrefix": "장소:",
+      "tourPlaceNumberPattern": "^(\\d+)\\s*[.\\-)]\\s*(.+)$",
+      "tourPlaceOrder": "번호가 붙은 태그를 번호순으로 먼저, 번호 없는 태그는 그 뒤에 태그 순서로 놓는다."
+    },
+    "name": {
+      "place": "시퀀스 이름에서 태그와 같은 단어(이동, 1층 등)를 뺀 것이 장소 이름이다. 다 빠지면 시퀀스 이름 그대로 쓴다.",
+      "tour": "시퀀스 이름 그대로 쓴다."
+    },
+    "description": "방문객에게 그대로 보여 주는 글. 앱은 읽거나 바꾸지 않는다.",
+    "floor": {
+      "patterns": [
+        { "pattern": "^(\\d+)\\s*(층|f|floor)$", "label": "{1}층", "ignoreCase": true },
+        { "pattern": "^지하\\s*(\\d+)\\s*층$", "label": "지하{1}층" },
+        { "pattern": "^b\\s*(\\d+)\\s*(f|floor)?$", "label": "지하{1}층", "ignoreCase": true }
+      ]
+    },
+    "area": {
+      "indoor": { "tag": "실내", "regionSuffix": "내부" },
+      "outdoor": { "tag": "실외", "regionSuffix": "외부" }
+    }
+  },
+  "regions": {
+    "all": "전체",
+    "name": "층 + zone 이름(예: 1층 내부). zone 이름에 층이 있으면 그대로 쓴다.",
+    "floorFrom": ["불러온 지도 이름", "시퀀스의 층 태그"],
+    "priority": {
+      "place": ["zone", "tags"],
+      "tour": ["tags", "zone(장소 태그의 위치가 모두 같은 zone일 때)"]
+    },
+    "visibleWhenNoRegion": "지역 태그가 없는 장소·투어는 어느 지역에서나 보인다.",
+    "floorOnlyTagVisibleIn": "층 태그만 있으면 그 층의 내부·외부 양쪽에서 보인다.",
+    "order": "층 순서(지하, 1층, 2층…) 다음 이름 순. 층 표기가 아닌 지역은 뒤로."
+  },
+  "defaults": {
+    "robot": {
+      "speed": { "default": "medium", "options": ["slow", "medium", "high"] }
+    },
+    "screen": {
+      "theme": { "default": "dark", "options": ["dark", "light"] }
+    },
+    "voice": {
+      "gender": { "default": "female", "options": ["female", "male"] },
+      "speed": { "default": 1.0, "min": 0.5, "max": 2.0 },
+      "pitch": { "default": 0, "min": -10, "max": 10 },
+      "volume": { "default": 6, "min": 0, "max": 10 },
+      "commandWaitSeconds": { "default": 3, "min": 1, "max": 10 }
+    },
+    "timers": {
+      "idleHomeSeconds": 10,
+      "adminHoldSeconds": 3
+    }
+  }
+}
